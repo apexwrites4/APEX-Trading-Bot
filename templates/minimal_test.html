@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minimal Test</title>
+<style>
+body { margin: 0; padding: 20px; background: #07090f; color: #e8ecf5; font-family: sans-serif; }
+#root { min-height: 100vh; }
+.error { color: #ff4d6a; background: rgba(255,77,106,0.12); padding: 16px; border-radius: 8px; font-family: monospace; font-size: 13px; white-space: pre-wrap; }
+.success { color: #00d4aa; background: rgba(0,212,170,0.12); padding: 16px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<div id="root"><div class="error">Loading...</div></div>
+<script>
+window.__errors = [];
+window.addEventListener('error', function(e) {
+    window.__errors.push(e.message + ' at ' + (e.filename||'?') + ':' + (e.lineno||'?'));
+    var root = document.getElementById('root');
+    if (root) root.innerHTML = '<div class="error">Error: ' + e.message + '<br>File: ' + (e.filename||'?') + '<br>Line: ' + (e.lineno||'?') + '<br>' + (e.stack||'').split('\n').slice(1,5).join('<br>') + '</div>';
+});
+</script>
+<script src="/static/vendor/react.production.min.js"></script>
+<script src="/static/vendor/react-dom.production.min.js"></script>
+<script>
+try {
+    var root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(React.createElement('div', {className: 'success', style: {padding: 20}}, 'React Works! Version: ' + React.version));
+} catch(e) {
+    window.__errors.push('Render error: ' + e.message);
+    document.getElementById('root').innerHTML = '<div class="error">Render Error: ' + e.message + '<br>' + e.stack.split('\n').slice(1,5).join('<br>') + '</div>';
+}
+</script>
+</body>
+</html>

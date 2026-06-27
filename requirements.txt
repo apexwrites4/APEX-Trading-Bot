@@ -1,0 +1,17 @@
+# APEX Trading Bot v7.0 — Dependencies
+
+# Web Framework
+flask>=2.3.0
+
+# Broker SDKs (install as needed)
+# kiteconnect>=5.0.0        # Zerodha Kite Connect (for live trading)
+# smartapi>=1.0.0           # Angel One SmartAPI (for live trading)
+
+# WebSocket
+# websocket-client>=1.6.0   # Raw WebSocket fallback
+
+# TOTP (for Angel One auth)
+# pyotp>=2.9.0             # TOTP generation
+
+# Optional for local .env loading
+# python-dotenv>=1.0.0      # .env file support (built-in loader included)
